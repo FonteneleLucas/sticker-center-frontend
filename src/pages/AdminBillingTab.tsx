@@ -213,7 +213,7 @@ export function AdminBillingTab() {
               Valores Base da Assinatura
             </h2>
             <p className="text-xs text-[#9A8978]">
-              Defina o preço cobrado nos planos recorrentes sem plano pré-fixado no Mercado Pago.
+              Defina o preço cobrado nos planos mensais e anuais via Stripe (Pix e Cartão/Apple Pay).
             </p>
           </div>
           {settings && (
@@ -225,7 +225,7 @@ export function AdminBillingTab() {
                     : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
                 }`}
               >
-                {settings.payments_enabled ? '● MP Access Token Ativo' : '○ MP Access Token Não Configurado'}
+                {settings.payments_enabled ? '● Stripe Ativo' : '○ Stripe Não Configurado'}
               </span>
               <span
                 className={`rounded-full px-2.5 py-1 font-semibold ${

@@ -219,18 +219,11 @@ export const api = {
     plans: () => request<PlansInfo>('/billing/plans'),
     validateCoupon: (plan: string, code: string) =>
       request<Quote>('/billing/coupon/validate', { method: 'POST', body: JSON.stringify({ plan, code }) }),
-    checkout: (plan: string, coupon_code?: string, device_id?: string, gateway?: 'stripe' | 'mercadopago') =>
+    checkout: (plan: string, coupon_code?: string, payment_method: 'card' | 'pix' = 'card') =>
       request<{ subscription_id: string; status: string; init_point: string | null; free: boolean; user: AuthUser }>(
         '/billing/checkout',
-        { method: 'POST', body: JSON.stringify({ plan, coupon_code: coupon_code || null, device_id: device_id || null, gateway: gateway || null }) },
+        { method: 'POST', body: JSON.stringify({ plan, coupon_code: coupon_code || null, payment_method }) },
       ),
-    checkoutPix: (plan: string, coupon_code?: string, device_id?: string) =>
-      request<PixCheckoutData>('/billing/checkout-pix', {
-        method: 'POST',
-        body: JSON.stringify({ plan, coupon_code: coupon_code || null, device_id: device_id || null }),
-      }),
-    pixStatus: (payment_id: string) =>
-      request<PixStatusData>(`/billing/pix-status/${encodeURIComponent(payment_id)}`),
     sync: (param?: string | { preapproval_id?: string; session_id?: string }) => {
       let query = '';
       if (typeof param === 'string') {
