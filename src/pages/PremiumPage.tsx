@@ -335,7 +335,7 @@ export function SubscriptionReturnPage() {
           {user.name && <div>Nome: <span className="font-semibold">{user.name}</span></div>}
           <div>E-mail: <span className="font-semibold">{user.email}</span></div>
           <div>Plano: <span className="font-semibold text-[#DFB992]">{user.is_premium ? '★ Premium Ativo' : 'Gratuito'}</span></div>
-          {sub && (sub.status === 'authorized' || sub.status === 'paused' || user.is_premium) && (
+          {sub && (user.is_premium || sub.status === 'paused') && (
             <>
               <div>
                 Tipo:{' '}
@@ -376,7 +376,7 @@ export function SubscriptionReturnPage() {
               )}
             </>
           )}
-          {user.premium_until && (
+          {user.is_premium && user.premium_until && (
             <div className="pt-1 border-t border-[#DFB992]/10 text-[#DFB992]">
               Acesso Premium garantido até: <span className="font-semibold">{fmtDate(user.premium_until)}</span>
             </div>
@@ -396,7 +396,7 @@ export function SubscriptionReturnPage() {
               Gerenciar no Stripe
             </button>
           )}
-          {sub?.provider !== 'stripe_pix' && sub?.provider !== 'mercadopago_pix' && sub?.status === 'authorized' && (
+          {user.is_premium && sub?.provider !== 'stripe_pix' && sub?.provider !== 'mercadopago_pix' && sub?.status === 'authorized' && (
             <button className="btn-secondary text-center" onClick={cancel} disabled={cancelling}>
               {cancelling ? 'Cancelando…' : 'Cancelar assinatura'}
             </button>
